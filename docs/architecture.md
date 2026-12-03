@@ -1,5 +1,22 @@
 # Architecture and trust boundaries
 
+## Rust workspace
+
+For a saved-result query, use `helix adjacency-query`. For new inputs, open a local reference using `genome_data::twobit::TwoBitReference`. Reuse the reader across requests. `Atlas::sequence_composition`, `Atlas::sequence_composition_by_mask` and `Atlas::sequence_adjacency` join that reader to the curated primary-chromosome annotation. Rust callers can also supply their own labeled runs to `TwoBitReference::partition_base_counts` and `TwoBitReference::partition_pair_counts`. [CLI walkthrough](../README.md#try-the-toolkit) · [Reference library](../crates/genome-data/src/twobit.rs) · [Atlas library](../crates/genome-atlas/src/lib.rs)
+
+| Layer | Crates and responsibilities |
+| --- | --- |
+| Coordinates and reference data | [genome-types](../crates/genome-types) defines assembly-indexed variants and contexts. [genome-data](../crates/genome-data) reads twoBit, VCF and verified datasets. [genome-atlas](../crates/genome-atlas) joins interval annotations to reference counts. |
+| Mechanism and measurement | [genome-mechanism](../crates/genome-mechanism) reconstructs transcripts, coding sequences and splice context. [genome-assay](../crates/genome-assay) maps reporter measurements to sequence and assay units. [genome-evidence-audit](../crates/genome-evidence-audit) examines curation and ascertainment. |
+| Prediction and study design | [genome-regulatory-data](../crates/genome-regulatory-data) validates multi-promoter inputs. [genome-regulatory](../crates/genome-regulatory) and [genome-context-model](../crates/genome-context-model) implement the fitted sequence models and grouped comparisons. [genome-research-stats](../crates/genome-research-stats) handles intervals and paired comparisons. |
+| Inference and evaluation | [genome-inference](../crates/genome-inference) defines predictor interfaces and baselines. [genome-evaluation](../crates/genome-evaluation) computes classification and calibration metrics. |
+| Claims and proofs | [genome-knowledge](../crates/genome-knowledge) records evidence and claim revisions. [genome-logic](../crates/genome-logic) tracks contradictions and implications. [genome-proof](../crates/genome-proof) validates scoped Lean proofs. |
+| Running an experiment | [genome-agents](../crates/genome-agents) supplies the deterministic agent loop. [genome-cli](../crates/genome-cli) exposes the commands, run artifacts and audits. |
+
+To see a complete library client, use the pinned twoBit interval benchmark or the exact GC-ordering calculation on saved counts. [Interval and checksum benchmark](../crates/genome-data/examples/twobit_benchmark.rs) · [Exact GC ordering](../crates/genome-atlas/examples/soft_mask_ordering.rs)
+
+## Reporter and HBB workflows
+
 The **17-crate workspace** keeps source binding, numerical reproduction,
 conditional formal reasoning and biological validation separate. The current
 published-activity benchmark reduces grouped held-out MSE by 8.80% beyond cell

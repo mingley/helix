@@ -1,0 +1,1616 @@
+{
+  "atlas": {
+    "annotation": "ncbiRefSeqCurated",
+    "assembly": "GRCh38/hg38",
+    "catalog_sha256": "e30baf38927184d6b4d940a335ecdda5075526f35b2ce224e52b0e97a1c78090",
+    "coordinate_system": "zero-based half-open",
+    "manifest_sha256": "99d300603abf04b678021b98c0c8b076186e939e85d98601f6da7abf8599444d"
+  },
+  "boundary_rotation_control": {
+    "annotation_changes": 551313,
+    "chromosomes": [
+      {
+        "annotation_changes": 55368,
+        "edge_slots": 248956421,
+        "expected_both": {
+          "denominator": "248956421",
+          "numerator": "36752503248"
+        },
+        "mask_changes": 663786,
+        "name": "chr1",
+        "observed_both": 153,
+        "observed_vs_expected": "above"
+      },
+      {
+        "annotation_changes": 41353,
+        "edge_slots": 242193528,
+        "expected_both": {
+          "denominator": "60548382",
+          "numerator": "6617348413"
+        },
+        "mask_changes": 640084,
+        "name": "chr2",
+        "observed_both": 60,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 32462,
+        "edge_slots": 198295558,
+        "expected_both": {
+          "denominator": "99147779",
+          "numerator": "8736530522"
+        },
+        "mask_changes": 538262,
+        "name": "chr3",
+        "observed_both": 57,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 21957,
+        "edge_slots": 190214554,
+        "expected_both": {
+          "denominator": "95107277",
+          "numerator": "5388335628"
+        },
+        "mask_changes": 490808,
+        "name": "chr4",
+        "observed_both": 37,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 24749,
+        "edge_slots": 181538258,
+        "expected_both": {
+          "denominator": "90769129",
+          "numerator": "5856974595"
+        },
+        "mask_changes": 473310,
+        "name": "chr5",
+        "observed_both": 38,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 27584,
+        "edge_slots": 170805978,
+        "expected_both": {
+          "denominator": "85402989",
+          "numerator": "6125496128"
+        },
+        "mask_changes": 444134,
+        "name": "chr6",
+        "observed_both": 45,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 26845,
+        "edge_slots": 159345972,
+        "expected_both": {
+          "denominator": "26557662",
+          "numerator": "1892384585"
+        },
+        "mask_changes": 422958,
+        "name": "chr7",
+        "observed_both": 53,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 19896,
+        "edge_slots": 145138635,
+        "expected_both": {
+          "denominator": "48379545",
+          "numerator": "2590565312"
+        },
+        "mask_changes": 390616,
+        "name": "chr8",
+        "observed_both": 30,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 22051,
+        "edge_slots": 138394716,
+        "expected_both": {
+          "denominator": "11532893",
+          "numerator": "622455628"
+        },
+        "mask_changes": 338736,
+        "name": "chr9",
+        "observed_both": 36,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 23094,
+        "edge_slots": 133797421,
+        "expected_both": {
+          "denominator": "133797421",
+          "numerator": "8351437032"
+        },
+        "mask_changes": 361628,
+        "name": "chr10",
+        "observed_both": 32,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 30700,
+        "edge_slots": 135086621,
+        "expected_both": {
+          "denominator": "135086621",
+          "numerator": "11405172800"
+        },
+        "mask_changes": 371504,
+        "name": "chr11",
+        "observed_both": 56,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 30639,
+        "edge_slots": 133275308,
+        "expected_both": {
+          "denominator": "66637654",
+          "numerator": "5823278979"
+        },
+        "mask_changes": 380122,
+        "name": "chr12",
+        "observed_both": 40,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 10840,
+        "edge_slots": 114364327,
+        "expected_both": {
+          "denominator": "114364327",
+          "numerator": "2697338880"
+        },
+        "mask_changes": 248832,
+        "name": "chr13",
+        "observed_both": 18,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 16667,
+        "edge_slots": 107043717,
+        "expected_both": {
+          "denominator": "107043717",
+          "numerator": "4050914350"
+        },
+        "mask_changes": 243050,
+        "name": "chr14",
+        "observed_both": 27,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 20132,
+        "edge_slots": 101991188,
+        "expected_both": {
+          "denominator": "1961369",
+          "numerator": "90302086"
+        },
+        "mask_changes": 233246,
+        "name": "chr15",
+        "observed_both": 36,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 23186,
+        "edge_slots": 90338344,
+        "expected_both": {
+          "denominator": "22584586",
+          "numerator": "1497757635"
+        },
+        "mask_changes": 258390,
+        "name": "chr16",
+        "observed_both": 28,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 30721,
+        "edge_slots": 83257440,
+        "expected_both": {
+          "denominator": "586320",
+          "numerator": "53485261"
+        },
+        "mask_changes": 247222,
+        "name": "chr17",
+        "observed_both": 54,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 8717,
+        "edge_slots": 80373284,
+        "expected_both": {
+          "denominator": "20093321",
+          "numerator": "429966025"
+        },
+        "mask_changes": 197300,
+        "name": "chr18",
+        "observed_both": 13,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 30831,
+        "edge_slots": 58617615,
+        "expected_both": {
+          "denominator": "3907841",
+          "numerator": "377803074"
+        },
+        "mask_changes": 183810,
+        "name": "chr19",
+        "observed_both": 57,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 13728,
+        "edge_slots": 64444166,
+        "expected_both": {
+          "denominator": "32222083",
+          "numerator": "1323887136"
+        },
+        "mask_changes": 192874,
+        "name": "chr20",
+        "observed_both": 31,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 6404,
+        "edge_slots": 46709982,
+        "expected_both": {
+          "denominator": "23354991",
+          "numerator": "311727508"
+        },
+        "mask_changes": 97354,
+        "name": "chr21",
+        "observed_both": 11,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 11803,
+        "edge_slots": 50818467,
+        "expected_both": {
+          "denominator": "7259781",
+          "numerator": "193640018"
+        },
+        "mask_changes": 114842,
+        "name": "chr22",
+        "observed_both": 28,
+        "observed_vs_expected": "above"
+      },
+      {
+        "annotation_changes": 19401,
+        "edge_slots": 156040894,
+        "expected_both": {
+          "denominator": "78020447",
+          "numerator": "3670222977"
+        },
+        "mask_changes": 378354,
+        "name": "chrX",
+        "observed_both": 32,
+        "observed_vs_expected": "below"
+      },
+      {
+        "annotation_changes": 2167,
+        "edge_slots": 57227414,
+        "expected_both": {
+          "denominator": "28613707",
+          "numerator": "65038171"
+        },
+        "mask_changes": 60026,
+        "name": "chrY",
+        "observed_both": 4,
+        "observed_vs_expected": "above"
+      },
+      {
+        "annotation_changes": 18,
+        "edge_slots": 16568,
+        "expected_both": {
+          "denominator": "4142",
+          "numerator": "45"
+        },
+        "mask_changes": 10,
+        "name": "chrM",
+        "observed_both": 0,
+        "observed_vs_expected": "below"
+      }
+    ],
+    "edge_slots": 3088286376,
+    "expected_both": {
+      "denominator": "1093685997945446701662064943694191458851589801726374535388544788634641602519337820210135415368850206107245569297413323887668912898305592421566499926480986698012722960",
+      "numerator": "1601665658176589231225279491661867830975875794817535906147788164466018702530878742002454450416844265567751406509569733225869490409973729996523893922949507057261589919489"
+    },
+    "mask_changes": 7971258,
+    "model": "within_chromosome_cyclic_rotation_of_mask_change_edge_indicators",
+    "observed_both": 976,
+    "observed_over_expected": {
+      "denominator": "1601665658176589231225279491661867830975875794817535906147788164466018702530878742002454450416844265567751406509569733225869490409973729996523893922949507057261589919489",
+      "numerator": "1067437533994755980822175385045530863839151646484941546539219713707410204058873712525092165399997801160671675634275404114364858988746258203448903928245443017260417608960"
+    },
+    "selection": "post_hoc"
+  },
+  "masked_vs_unmasked_cg": [
+    {
+      "class": "cds",
+      "equal": [],
+      "masked_higher": [
+        "chr1",
+        "chr2",
+        "chr3",
+        "chr4",
+        "chr5",
+        "chr6",
+        "chr7",
+        "chr8",
+        "chr9",
+        "chr10",
+        "chr11",
+        "chr12",
+        "chr13",
+        "chr14",
+        "chr15",
+        "chr16",
+        "chr17",
+        "chr18",
+        "chr19",
+        "chr20",
+        "chr22",
+        "chrX"
+      ],
+      "masked_lower": [
+        "chr21",
+        "chrY"
+      ],
+      "undefined": []
+    },
+    {
+      "class": "exon_outside_cds",
+      "equal": [],
+      "masked_higher": [
+        "chr21"
+      ],
+      "masked_lower": [
+        "chr1",
+        "chr2",
+        "chr3",
+        "chr4",
+        "chr5",
+        "chr6",
+        "chr7",
+        "chr8",
+        "chr9",
+        "chr10",
+        "chr11",
+        "chr12",
+        "chr13",
+        "chr14",
+        "chr15",
+        "chr16",
+        "chr17",
+        "chr18",
+        "chr19",
+        "chr20",
+        "chr22",
+        "chrX",
+        "chrY"
+      ],
+      "undefined": []
+    },
+    {
+      "class": "transcript_span_outside_exon",
+      "equal": [],
+      "masked_higher": [
+        "chr1",
+        "chr2",
+        "chr3",
+        "chr4",
+        "chr5",
+        "chr6",
+        "chr7",
+        "chr8",
+        "chr9",
+        "chr10",
+        "chr11",
+        "chr12",
+        "chr13",
+        "chr14",
+        "chr15",
+        "chr16",
+        "chr17",
+        "chr18",
+        "chr19",
+        "chr20",
+        "chr22",
+        "chrX"
+      ],
+      "masked_lower": [
+        "chr21",
+        "chrY"
+      ],
+      "undefined": []
+    },
+    {
+      "class": "outside_transcript_span",
+      "equal": [],
+      "masked_higher": [
+        "chr1",
+        "chr2",
+        "chr3",
+        "chr4",
+        "chr5",
+        "chr6",
+        "chr7",
+        "chr8",
+        "chr9",
+        "chr10",
+        "chr11",
+        "chr12",
+        "chr13",
+        "chr14",
+        "chr15",
+        "chr16",
+        "chr17",
+        "chr18",
+        "chr19",
+        "chr20",
+        "chr21",
+        "chr22",
+        "chrX"
+      ],
+      "masked_lower": [
+        "chrY"
+      ],
+      "undefined": []
+    }
+  ],
+  "nuclear_chromosomes": [
+    "chr1",
+    "chr2",
+    "chr3",
+    "chr4",
+    "chr5",
+    "chr6",
+    "chr7",
+    "chr8",
+    "chr9",
+    "chr10",
+    "chr11",
+    "chr12",
+    "chr13",
+    "chr14",
+    "chr15",
+    "chr16",
+    "chr17",
+    "chr18",
+    "chr19",
+    "chr20",
+    "chr21",
+    "chr22",
+    "chrX",
+    "chrY"
+  ],
+  "nuclear_word_comparisons": 3072,
+  "operation": "atlas_adjacency_study",
+  "primary_edges": {
+    "all": 3088286376,
+    "by_boundary": {
+      "annotation_only": {
+        "all": 550337,
+        "called_called": 550337,
+        "touching_n": 0
+      },
+      "both": {
+        "all": 976,
+        "called_called": 976,
+        "touching_n": 0
+      },
+      "mask_only": {
+        "all": 7970282,
+        "called_called": 7969699,
+        "touching_n": 583
+      },
+      "neither": {
+        "all": 3079764781,
+        "called_called": 2929133690,
+        "touching_n": 150631091
+      }
+    },
+    "called_called": 2937654702,
+    "touching_n": 150631674
+  },
+  "reference": {
+    "byte_order": "little",
+    "declared_assembly": "GRCh38",
+    "file_bytes": 835393456,
+    "format": "UCSC twoBit",
+    "format_version": 0,
+    "sha256": "1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0"
+  },
+  "run_fragmentation": {
+    "maximal_runs": 8521620,
+    "nonempty_chromosomes": 25,
+    "occupied_chromosome_states": 196,
+    "states": [
+      {
+        "class": "cds",
+        "masked": false,
+        "maximal_runs": 206004,
+        "occupied_chromosomes": 25,
+        "synthetic_joins": 205979
+      },
+      {
+        "class": "cds",
+        "masked": true,
+        "maximal_runs": 11701,
+        "occupied_chromosomes": 25,
+        "synthetic_joins": 11676
+      },
+      {
+        "class": "exon_outside_cds",
+        "masked": false,
+        "maximal_runs": 143824,
+        "occupied_chromosomes": 24,
+        "synthetic_joins": 143800
+      },
+      {
+        "class": "exon_outside_cds",
+        "masked": true,
+        "maximal_runs": 75734,
+        "occupied_chromosomes": 24,
+        "synthetic_joins": 75710
+      },
+      {
+        "class": "transcript_span_outside_exon",
+        "masked": false,
+        "maximal_runs": 2131826,
+        "occupied_chromosomes": 24,
+        "synthetic_joins": 2131802
+      },
+      {
+        "class": "transcript_span_outside_exon",
+        "masked": true,
+        "maximal_runs": 1931435,
+        "occupied_chromosomes": 24,
+        "synthetic_joins": 1931411
+      },
+      {
+        "class": "outside_transcript_span",
+        "masked": false,
+        "maximal_runs": 2018171,
+        "occupied_chromosomes": 25,
+        "synthetic_joins": 2018146
+      },
+      {
+        "class": "outside_transcript_span",
+        "masked": true,
+        "maximal_runs": 2002925,
+        "occupied_chromosomes": 25,
+        "synthetic_joins": 2002900
+      }
+    ],
+    "synthetic_joins": 8521424,
+    "true_boundary_changes": 8521595
+  },
+  "schema_version": 1,
+  "states": [
+    {
+      "class": "cds",
+      "masked": false,
+      "pooled_nuclear_cg": {
+        "called_called": 33712099,
+        "left_c": 8810735,
+        "observed": 1085088,
+        "ratio": {
+          "denominator": "4836027416065",
+          "numerator": "2286287129982"
+        },
+        "right_g": 8782064
+      },
+      "words": {
+        "AA": {
+          "depleted": 1,
+          "enriched": 23,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>><>>",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 1,
+          "enriched": 23,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>><>>>>>",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        }
+      }
+    },
+    {
+      "class": "cds",
+      "masked": true,
+      "pooled_nuclear_cg": {
+        "called_called": 620294,
+        "left_c": 187006,
+        "observed": 33660,
+        "ratio": {
+          "denominator": "17250648979",
+          "numerator": "10439548020"
+        },
+        "right_g": 184493
+      },
+      "words": {
+        "AA": {
+          "depleted": 3,
+          "enriched": 21,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>><<><",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 21,
+          "enriched": 3,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<><<<<<<<><<>",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 1,
+          "enriched": 23,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>><>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 1,
+          "enriched": 23,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>><>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 4,
+          "enriched": 20,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>><>>>><>><<>>",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 5,
+          "enriched": 19,
+          "equal": 0,
+          "per_chromosome": ">>><>>>><<>>>>>>>>>><<>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 2,
+          "enriched": 22,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>><>>>>>>><>>>",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 3,
+          "enriched": 21,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>><<><",
+          "undefined": 0
+        }
+      }
+    },
+    {
+      "class": "exon_outside_cds",
+      "masked": false,
+      "pooled_nuclear_cg": {
+        "called_called": 45065003,
+        "left_c": 10201011,
+        "observed": 887066,
+        "ratio": {
+          "denominator": "52078262563266",
+          "numerator": "19987815975599"
+        },
+        "right_g": 10210412
+      },
+      "words": {
+        "AA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 23,
+          "enriched": 1,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<>",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 3,
+          "enriched": 21,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>><><>><>>",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        }
+      }
+    },
+    {
+      "class": "exon_outside_cds",
+      "masked": true,
+      "pooled_nuclear_cg": {
+        "called_called": 13237903,
+        "left_c": 2987886,
+        "observed": 221603,
+        "ratio": {
+          "denominator": "1277536392792",
+          "numerator": "419079859787"
+        },
+        "right_g": 2993004
+      },
+      "words": {
+        "AA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 23,
+          "enriched": 1,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<>",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 1,
+          "enriched": 23,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>><",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        }
+      }
+    },
+    {
+      "class": "transcript_span_outside_exon",
+      "masked": false,
+      "pooled_nuclear_cg": {
+        "called_called": 694394449,
+        "left_c": 139486574,
+        "observed": 6288820,
+        "ratio": {
+          "denominator": "9745201804425061",
+          "numerator": "2183460849380090"
+        },
+        "right_g": 139729603
+      },
+      "words": {
+        "AA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 23,
+          "enriched": 1,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<><<<<<",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 8,
+          "enriched": 16,
+          "equal": 0,
+          "per_chromosome": "<>>>>>>>>>>>>><<<><<><><",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        }
+      }
+    },
+    {
+      "class": "transcript_span_outside_exon",
+      "masked": true,
+      "pooled_nuclear_cg": {
+        "called_called": 629013690,
+        "left_c": 132742534,
+        "observed": 6951410,
+        "ratio": {
+          "denominator": "881865599909086",
+          "numerator": "218626602740145"
+        },
+        "right_g": 132868580
+      },
+      "words": {
+        "AA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 1,
+          "enriched": 23,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>><",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        }
+      }
+    },
+    {
+      "class": "outside_transcript_span",
+      "masked": false,
+      "pooled_nuclear_cg": {
+        "called_called": 628793607,
+        "left_c": 123596714,
+        "observed": 5215343,
+        "ratio": {
+          "denominator": "5092489406296724",
+          "numerator": "1093124778904067"
+        },
+        "right_g": 123607398
+      },
+      "words": {
+        "AA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 8,
+          "enriched": 16,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>><>>><<<>>><><<><",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 5,
+          "enriched": 19,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>><<><<><>>",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 7,
+          "enriched": 17,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>><>>><<>><>>><<><",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        }
+      }
+    },
+    {
+      "class": "outside_transcript_span",
+      "masked": true,
+      "pooled_nuclear_cg": {
+        "called_called": 884280107,
+        "left_c": 179159815,
+        "observed": 8587478,
+        "ratio": {
+          "denominator": "32476454638289975",
+          "numerator": "7593735964700146"
+        },
+        "right_g": 181270865
+      },
+      "words": {
+        "AA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AC": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "AG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "AT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CA": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CC": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "CG": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "CT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GA": {
+          "depleted": 5,
+          "enriched": 19,
+          "equal": 0,
+          "per_chromosome": "<<<<><>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GC": {
+          "depleted": 10,
+          "enriched": 14,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>><<>>><<<><<<<<",
+          "undefined": 0
+        },
+        "GG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "GT": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TA": {
+          "depleted": 24,
+          "enriched": 0,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<<<<<<<<<<<<<<<",
+          "undefined": 0
+        },
+        "TC": {
+          "depleted": 16,
+          "enriched": 8,
+          "equal": 0,
+          "per_chromosome": "<<<<<<<<<<><<<<<>>>>>><>",
+          "undefined": 0
+        },
+        "TG": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        },
+        "TT": {
+          "depleted": 0,
+          "enriched": 24,
+          "equal": 0,
+          "per_chromosome": ">>>>>>>>>>>>>>>>>>>>>>>>",
+          "undefined": 0
+        }
+      }
+    }
+  ]
+}

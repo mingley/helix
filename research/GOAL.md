@@ -19,6 +19,8 @@ and 23 of 24 within masked sequence. A shared masked fraction between approximat
 40.07% and 54.52% preserves all 72 adjacent comparisons.
 [Soft-mask study and exact bounds](atlas-soft-mask.md)
 
+The adjacency atlas follows both ends of every physical neighbor pair on those 25 chromosomes. CpG falls below the endpoint-marginal expectation in all 192 nuclear chromosome and annotation/mask groups. Masked coding sequence has a higher ratio than unmasked coding sequence on 22 chromosomes. The direction reverses in exons outside coding sequence on 23 chromosomes. [Adjacency study and queryable counts](atlas-adjacency/README.md)
+
 ## Current result: predict a measured activity component
 
 The [published-activity benchmark](context-activity-study.md) reduces grouped

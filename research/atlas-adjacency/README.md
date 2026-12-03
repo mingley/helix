@@ -1,78 +1,101 @@
-# Which DNA pairs occur together in the human reference?
+# Adjacent bases in the human reference
 
-The previous atlas counted individual bases inside and outside the hg38 soft
-mask. Two sequences with the same base counts can arrange their bases in
-different orders. This study follows adjacent positions on the forward
-reference and counts both ends of every pair. It uses the same frozen hg38
-sequence, 93,455 curated RefSeq transcript models and four disjoint
-annotation classes.
-[Previous single-base study](../atlas-soft-mask.md)
+Across 24 nuclear hg38 chromosomes, a C followed by a G (CpG) occurs less often than the endpoint base frequencies predict in **all 192 chromosome and annotation/mask groups**. The association with soft masking depends on the annotation. In coding sequence, masked DNA has a higher CpG observed-to-expected ratio on 22 chromosomes. In exons outside coding sequence, masked DNA has a lower ratio on 23. These are measurements of the frozen reference and annotation. [Exact chromosome results](study.json) · [Reference and annotation sources](../../datasets/genome-atlas/README.md)
 
-## Questions and measurements
+## Ask a first question
 
-These comparisons were fixed before running the whole-reference adjacency
-analysis. The earlier GC and mitochondrial results were already known.
+From the repository root, this command counts every C immediately followed by G in the linear mitochondrial reference. Look for **435** in `pair_counts.CG`. A release build and the bundled 117,601-byte report are enough to run the query.
 
-1. How many adjacent pairs stay in one annotation class and mask state?
-   Count pairs that cross only annotation, only masking, both, or neither.
-   Each category includes separate totals for called pairs and pairs
-   touching an N.
-2. Which of the 16 ordered A/C/G/T words are overrepresented, tied or
-   underrepresented given the base composition at the two ends? Compare
-   all 16 words in eight same-state strata on each of the 24 nuclear
-   chromosomes. This gives 3,072 comparisons. Record every outcome,
-   including any with zero opportunity.
-3. Does a C followed by a G have a higher observed-to-expected ratio in
-   masked or unmasked sequence? Make the comparison within each of the
-   four annotation classes on each nuclear chromosome. Also pool the raw
-   counts over the 24 nuclear chromosomes for each stratum before taking
-   a ratio.
-4. How much faster is it to answer a specific question from retained counts?
-   With one release binary, time an identical masked, exonic, chr19 CG
-   query against a retained report and a freshly generated full report.
-   Exclude installation, compilation and download. Alternate the two paths
-   after warm-up and compare their median wall times on the same runner.
+```bash
+cargo run --release --locked -p genome-cli --bin helix -- \
+  adjacency-query --chromosome chrM --pair CG
+```
 
-## What is counted
+Both endpoints can be filtered separately. To count every ordered base pair where a masked coding base is followed by an unmasked coding base, run the command below. Its `AT` entry is **1**. Omitting the chromosome pools all 25 primary chromosomes. [Sparse checkout instructions](../../README.md#try-the-toolkit) · [Source sequence for chrM](../context-reference/ucsc-api-chrM-0-16569.json)
 
-The scan covers chr1–22, chrX, chrY and chrM. On a chromosome of length
-`L`, it counts `max(L − 1, 0)` forward pairs, including consecutive Ns.
-It starts a new count at each chromosome. The linear chrM tally covers
-16,568 pairs. Class and mask changes preserve the physical adjacency.
-An endpoint keeps its own class, mask status and A/C/G/T/N symbol.
+```bash
+target/release/helix adjacency-query --chromosome chrM \
+  --left cds/masked --right cds/unmasked
+```
 
-The four annotation classes are coding sequence, exons outside all CDS,
-transcript spans outside all exons, and sequence outside all curated spans.
-Classification takes the highest priority across strands and isoforms.
-The eight endpoint states combine those four classes with the twoBit
-unmasked or masked flag. A masked N keeps both attributes.
+| What you want | File |
+| --- | --- |
+| Integer counts for a new question | [Counts by chromosome and endpoint state](counts.json) |
+| All 3,072 nuclear word comparisons, 96 masking comparisons, run counts and the rotation control | [Study output](study.json) |
+| Source hashes and independent agreement counts | [Source replay](source-check.json) |
+| Individual query timings and environment | [Paired benchmark](benchmark.json) |
+| A different question or study | [Research guide](../README.md) |
 
-For the pair `ab` within a selected set of edges, let `O` be its observed
-count, `T` the number of pairs with both ends called, `L_a` the number of
-these pairs starting with `a`, and `R_b` the number ending with `b`.
-The observed-to-expected ratio is `O × T / (L_a × R_b)`. A ratio below one
-means fewer occurrences than predicted by the two endpoint marginals.
-A zero marginal makes the ratio undefined. Exact integer comparisons
-distinguish ties. This is a description of one reference and annotation.
-The counts alone cannot identify a molecular mechanism.
+## How consistent are the pair frequencies?
 
-### Run fragmentation
+A **group** in this table is one nuclear chromosome and one of eight combinations of annotation and masking. Both bases must belong to that group. Each cell gives the number of groups, out of 192, in which the observed pair count exceeds the count predicted by the left and right base frequencies. Read the first base down the rows and the second across the columns.
 
-For a separate check on pooling, count the maximal contiguous runs of each
-annotation and mask state on each chromosome. Concatenating `k` disjoint
-runs end to end produces `k − 1` artificial neighbors when `k > 0`. Recover
-the run count in two ways. Count incoming transitions plus an initial run
-if the chromosome starts in that state. Independently subtract the number
-of physical within-state edges from the state's retained single-base count.
-This audit counts the artificial links a concatenation would create.
+| First base ↓ / second base → | A | C | G | T |
+| --- | ---: | ---: | ---: | ---: |
+| **A** | 188 | 0 | 192 | 3 |
+| **C** | 191 | 191 | 0 | 192 |
+| **G** | 82 | 163 | 187 | 0 |
+| **T** | 0 | 71 | 192 | 189 |
 
-## Verification
+Every comparison had positive opportunity and none tied. AC, CG, GT and TA were below expectation in every group. AG, CT and TG were above in every group. GA was above expectation in 82 and below in 110. [All words by chromosome and stratum](study.json)
 
-The native scan produces 40,000 chromosome-level nucleotide-pair counts
-(25 chromosomes × 8 left states × 8 right states × 25 ordered base pairs).
-An independent implementation rebuilds the annotations from the original
-genePred file and reads case-preserved DNA in bounded windows. Summing
-outgoing pairs and restoring the last base recovers the prior single-base
-atlas. Summing incoming pairs and restoring the first base gives a second
-check. The retained UCSC chrM sequence provides a separate coordinate-level
-control. Source hashes identify the exact inputs.
+### CpG and soft masking
+
+The ratios below pool raw counts across all 24 nuclear chromosomes before division. A ratio of 0.473 means about 47 observed CpGs for every 100 predicted by the endpoint frequencies. The final two columns compare the masked and unmasked ratios separately on each chromosome.
+
+| Endpoints in the same annotation | Unmasked ratio | Masked ratio | Usual direction in masked DNA | Chromosomes with the other direction |
+| --- | ---: | ---: | --- | --- |
+| Coding sequence | 0.4728 | 0.6052 | Higher on 22 of 24 | chr21, chrY |
+| Exons outside coding sequence | 0.3838 | 0.3280 | Lower on 23 of 24 | chr21 |
+| Transcript spans outside exons | 0.2241 | 0.2479 | Higher on 22 of 24 | chr21, chrY |
+| Outside all curated transcript spans | 0.2147 | 0.2338 | Higher on 23 of 24 | chrY |
+
+### What happens at annotation and mask boundaries?
+
+Across 3,088,286,401 bases on the 25 primary chromosomes, the reference has **3,088,286,376 linear neighbor pairs**. “Called” means A, C, G or T. The scan counts all Ns and keeps both endpoints at every boundary.
+
+| What changes between two neighboring bases | All pairs | Both called | At least one N |
+| --- | ---: | ---: | ---: |
+| Neither annotation nor masking | 3,079,764,781 | 2,929,133,690 | 150,631,091 |
+| Annotation only | 550,337 | 550,337 | 0 |
+| Masking only | 7,970,282 | 7,969,699 | 583 |
+| Both | 976 | 976 | 0 |
+
+There are 8,521,595 real state changes and 8,521,620 uninterrupted runs of a single state. Joining all runs of the same state within each chromosome would create **8,521,424 artificial neighboring positions**. The atlas follows physical neighbors. Two independent calculations recover the run total, one from incoming transitions and one from base counts minus within-state edges. [Counts by state](study.json) · [Independent calculation](verify_study.py)
+
+After seeing the 976 joint changes, we asked how many would coincide if the mask-change pattern were shifted relative to the annotation-change pattern on each chromosome. Across all shifts, the summed within-chromosome mean is **1,464.466**. The observation is 0.6665 times that mean and falls below the chromosome-specific mean on 22 of 25 chromosomes. Chr1, chr22 and chrY are above. A chromosome with `A` annotation changes, `M` mask changes and `E` linear edge positions contributes the exact mean `A × M / E` because every annotation change meets every mask change once over the `E` rotations. Only the indicator vectors rotate. The genome counts still exclude end-to-start pairs. This post-hoc comparison describes spatial overlap. It supplies no significance test or mechanism. [Exact fractions by chromosome](study.json)
+
+## Count definitions and file format
+
+The scan follows the forward reference on chr1–22, chrX, chrY and chrM. A chromosome of length `L` contributes `max(L − 1, 0)` ordered pairs. TwoBit N-blocks and soft-mask blocks are independent, so a masked N retains both attributes. The four classes give coding exons first priority, followed by the rest of all exons, the rest of all curated transcript spans, and the remaining sequence. Priority is taken across both strands and all 93,455 transcript models. [Annotation construction](../genome-atlas.md) · [Previous single-base study](../atlas-soft-mask.md)
+
+For a particular word `ab`, let `O` be its count and `T` the number of called-to-called pairs among the selected edges. Let `L_a` count those called pairs starting with `a`, and `R_b` count those ending with `b`. The reported observed-to-expected ratio is `O × T / (L_a × R_b)`. A zero marginal makes it undefined. The study uses exact integers to compare ratios and preserves exact fractions in its output. [Rust analysis](../../crates/genome-atlas/examples/adjacency_study.rs)
+
+- `base_order` is `ACGTN`. `state_order` lists each of the four classes in priority order, unmasked then masked.
+- Each `chromosomes[]` entry has 64 rows of 25 integer counts. Row `8 × left_state + right_state` and column `5 × left_base + right_base` select one cell. `total` gives the same 64 × 25 counts summed across chromosomes.
+- `first` and `last` record the indexed state and base of the two physical ends. Summing outgoing edges and restoring the last base recovers the single-base counts. Incoming edges plus the first base give the same counts.
+- `reference` and `atlas` identify the input file, assembly and frozen annotation manifest. The CLI checks the axes, chromosome scopes, totals, endpoints, and whether the nonempty counts on each chromosome can form one continuous walk. [Report reader](../../crates/genome-atlas/src/adjacency.rs) · [CLI filters](../../crates/genome-cli/src/adjacency_query.rs)
+
+## Run it again
+
+For these commands use a full checkout, or expand a sparse checkout with `git sparse-checkout disable`. The default check rebuilds the Rust analysis from the retained counts, compares its output byte for byte, independently calculates the statistics using the Python standard library and checks the two CLI examples.
+
+```bash
+bash scripts/check_adjacency.sh
+```
+
+The full check additionally fetches or reuses the checksum-verified 835,393,456-byte hg38 twoBit file, reconstructs annotations from raw genePred records and counts the original case-preserved sequence in bounded windows. It verifies all **40,000** chromosome cells, **1,600** aggregate cells and **2,000** endpoint marginal counts. A separate scalar calculation on the retained mitochondrial sequence and GenBank annotation checks all 1,600 chrM cells. The previous single-base atlas had 1,000 chromosome cells. [Replay receipt](source-check.json) · [Independent source reader](verify.py)
+
+```bash
+bash scripts/check_adjacency.sh --full
+```
+
+### Query timings and checkout size
+
+On a Linux hosted runner, the median of five warmed, alternating pairs of queries was **2.70 ms** for a saved report and **1.462 s** to rescan the reference and answer the same chr19 masked-exon CpG query. The measured ratio was **540×**. Both paths produced identical query output. The rescan included reference hashing and annotation loading. Installation, compilation and downloads were outside the timed commands. The individual measurements, runner and input digests are retained. [Benchmark record](benchmark.json) · [Benchmark program](benchmark.py) · [Measured run](https://github.com/mingley/helix/actions/runs/47181861730)
+
+The sparse checkout used for the first query materializes about **1.51 MB** of tracked files. A full checkout materializes about **1.64 GB**. These sizes count materialized tracked files. Git metadata, dependencies, the toolchain, build products and the separately downloaded reference are excluded. CI runs the published example in a real sparse checkout and measures it with the same command used in a full checkout. [Quickstart check](check_quickstart.py) · [CI workflows](../../.github/workflows/ci.yml)
+
+## Study design
+
+The boundary tally, 16-word screen, within-class CpG comparisons and timing procedure were specified before the whole-reference run. The run-count audit was specified before the recorded whole-reference counts were available. The rotation comparison was added after inspecting the boundary totals. Nuclear comparisons include chrX and chrY. ChrM provides an independent control and contributes to the primary boundary totals. [Initial protocol](https://github.com/mingley/helix/blob/de380c027da3508e7639fe19a9cd1feecfc0c99d/research/atlas-adjacency/README.md) · [Run-count audit protocol](https://github.com/mingley/helix/blob/6ef18ead7bb410cdbeef77a73eb6bf40434929da/research/atlas-adjacency/README.md)

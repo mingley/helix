@@ -86,3 +86,23 @@ jobs:
           cat "$RUNNER_TEMP/trimer-spectrum-panel.json"
       # Full empirical reproduction is scripts/check_study.sh. Its known
       # secondary-rank failures remain exit 2 and are not masked as CI success.
+  sparse-cli-quickstart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            crates
+            proofs
+            research/atlas-adjacency
+      - name: Run the documented first command in a sparse checkout
+        run: |
+          test "$(git config --bool core.sparseCheckout)" = true
+          test ! -d datasets/genome-atlas
+          rustup toolchain install 1.90.0 --profile minimal
+          cargo run --release --locked -p genome-cli --bin helix -- \
+            adjacency-query --chromosome chrM --pair CG
+      - name: Check both documented results and measure materialized tracked files
+        run: python3 research/atlas-adjacency/check_quickstart.py

@@ -1,0 +1,39 @@
+{
+  "filters": {
+    "chromosome": "chr19",
+    "left": "exon_outside_cds/masked",
+    "pair": "CG",
+    "right": "exon_outside_cds/masked"
+  },
+  "median_ns": {
+    "rescan_then_query": 1461514652,
+    "retained": 2704153
+  },
+  "paired_rounds": 5,
+  "ratio_of_medians": 540.4703994189678,
+  "reference_bytes": 835393456,
+  "reference_sha256": "1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0",
+  "report_bytes": 117601,
+  "report_sha256": "ce43d59054f89cd06780c736de65a43386c9fda29d681893f58901a89d0b81b2",
+  "runner_os": "Linux",
+  "schema_version": 1,
+  "scope": "prebuilt release CLI, warm filesystem, one identical filtered query",
+  "wall_ns": {
+    "rescan_then_query": [
+      1462900123,
+      1461514652,
+      1459575951,
+      1461717731,
+      1460178317
+    ],
+    "retained": [
+      2704153,
+      2748496,
+      2612538,
+      2751676,
+      2586296
+    ]
+  },
+  "workflow_commit": "6ef18ead7bb410cdbeef77a73eb6bf40434929da",
+  "workflow_run": "https://github.com/mingley/helix/actions/runs/47181861730"
+}

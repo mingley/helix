@@ -1,0 +1,22 @@
+{
+  "atlas_manifest_sha256": "99d300603abf04b678021b98c0c8b076186e939e85d98601f6da7abf8599444d",
+  "catalog_sha256": "e30baf38927184d6b4d940a335ecdda5075526f35b2ce224e52b0e97a1c78090",
+  "genepred_sha256": "67090326b606658bdabdfe5f8dcb97b7943ac802c7945399522be7174ec021ca",
+  "mitochondrial_source_control": {
+    "genbank_sha256": "a97065e862ae56799ca419378fea8acb4453c3cf3733bf88830f06573f7fe6f0",
+    "ucsc_api_sha256": "a1a66813ed710f745e032ba2ac4df685b50abdfee6e000402f12120bc26c2dec",
+    "verified_cells": 1600,
+    "verified_linear_edges": 16568
+  },
+  "nonzero_chromosome_cells": 12727,
+  "reference_sha256": "1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0",
+  "retained_raw_models": 93455,
+  "schema_version": 1,
+  "single_base_report_sha256": "121ebc4ecbd9e606279b8d4e32e5422050cc4dc05c24f5740d497239bcd98fd1",
+  "verified_aggregate_cells": 1600,
+  "verified_bases": 3088286401,
+  "verified_chromosome_cells": 40000,
+  "verified_chromosomes": 25,
+  "verified_endpoint_marginal_cells": 2000,
+  "verified_linear_edges": 3088286376
+}
