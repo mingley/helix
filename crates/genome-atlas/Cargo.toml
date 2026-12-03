@@ -20,5 +20,9 @@ tempfile.workspace = true
 name = "soft_mask_ordering"
 test = true
 
+[[example]]
+name = "adjacency_study"
+test = true
+
 [lints]
 workspace = true

@@ -56,6 +56,16 @@ A zero marginal makes the ratio undefined. Exact integer comparisons
 distinguish ties. This is a description of one reference and annotation.
 The counts alone cannot identify a molecular mechanism.
 
+### Run fragmentation
+
+For a separate check on pooling, count the maximal contiguous runs of each
+annotation and mask state on each chromosome. Concatenating `k` disjoint
+runs end to end produces `k − 1` artificial neighbors when `k > 0`. Recover
+the run count in two ways. Count incoming transitions plus an initial run
+if the chromosome starts in that state. Independently subtract the number
+of physical within-state edges from the state's retained single-base count.
+This audit counts the artificial links a concatenation would create.
+
 ## Verification
 
 The native scan produces 40,000 chromosome-level nucleotide-pair counts

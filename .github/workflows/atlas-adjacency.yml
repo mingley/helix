@@ -1,0 +1,80 @@
+name: Verify genome adjacency atlas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlas-adjacency.yml'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'crates/genome-data/**'
+      - 'crates/genome-atlas/**'
+      - 'crates/genome-cli/**'
+      - 'datasets/genome-atlas/**'
+      - 'research/atlas-adjacency/**'
+      - 'research/atlas-composition/verify.py'
+      - 'research/atlas-composition/mitochondrial_control.py'
+      - 'research/atlas-composition/soft-mask/summary.json'
+      - 'research/context-reference/hg38-reference.json'
+      - 'research/context-reference/ucsc-api-chrM-0-16569.json'
+      - 'requirements/research.lock'
+      - 'scripts/check_adjacency.sh'
+      - 'scripts/setup_reference.sh'
+      - 'scripts/setup_research.sh'
+      - 'scripts/twobit_reference.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HELIX_TOOLS_DIR: ${{ github.workspace }}/.ci-tools
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the Rust scan, query and statistics example
+        run: |
+          rustup toolchain install 1.90.0 --profile minimal
+          cargo +1.90.0 build --release --locked -p genome-cli --bin helix
+          cargo +1.90.0 build --release --locked -p genome-atlas --example adjacency_study
+      - name: Verify inputs and independent Python environment
+        run: |
+          bash scripts/setup_reference.sh
+          bash scripts/setup_research.sh
+      - name: Rebuild all 25 primary chromosomes and retain the integer counts
+        run: |
+          reference="$HELIX_TOOLS_DIR/reference/hg38.2bit"
+          /usr/bin/time -f 'Adjacency scan took %e seconds, maximum RSS %M KiB' \
+            target/release/helix reference --file "$reference" --assembly GRCh38 \
+            --expect-sha256 1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0 \
+            atlas-adjacency > "$RUNNER_TEMP/counts.json"
+          python3 - "$RUNNER_TEMP/counts.json" <<'PY'
+          import hashlib, sys
+          from pathlib import Path
+          raw = Path(sys.argv[1]).read_bytes()
+          print("Adjacency report bytes", len(raw), "sha256", hashlib.sha256(raw).hexdigest())
+          for i in range(0, len(raw.rstrip(b"\n")), 2048):
+              print("ADJ_COUNTS", i, raw.rstrip(b"\n")[i:i + 2048].decode("ascii"))
+          PY
+      - name: Check the raw annotation, sequence, single-base marginals and mitochondrial control
+        run: |
+          py="$HELIX_TOOLS_DIR/research-venv/bin/python"
+          "$py" research/atlas-adjacency/test_verify.py
+          "$py" research/atlas-adjacency/verify.py "$HELIX_TOOLS_DIR/reference/hg38.2bit" \
+            "$RUNNER_TEMP/counts.json" > "$RUNNER_TEMP/source-check.json"
+          cat "$RUNNER_TEMP/source-check.json"
+      - name: Reproduce and independently verify the nuclear statistics
+        run: |
+          target/release/examples/adjacency_study "$RUNNER_TEMP/counts.json" > "$RUNNER_TEMP/study.json"
+          cat "$RUNNER_TEMP/study.json"
+          python3 research/atlas-adjacency/verify_study.py "$RUNNER_TEMP/counts.json" "$RUNNER_TEMP/study.json"
+      - name: Measure the same query with precomputed counts and a fresh scan
+        run: |
+          python3 research/atlas-adjacency/benchmark.py --reference "$HELIX_TOOLS_DIR/reference/hg38.2bit" \
+            --report "$RUNNER_TEMP/counts.json" > "$RUNNER_TEMP/adjacency-benchmark.json"
+          cat "$RUNNER_TEMP/adjacency-benchmark.json"
