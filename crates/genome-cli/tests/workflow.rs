@@ -311,6 +311,7 @@ fn reference_catalog_fetch_and_summary_are_deterministic_and_hash_bound() {
     let arguments = ["reference", "--file", path.to_str().unwrap()];
     for (extra, reason) in [
         (vec!["atlas-composition"], "declare --assembly GRCh38"),
+        (vec!["atlas-adjacency"], "declare --assembly GRCh38"),
         (
             vec!["atlas-composition", "--by-soft-mask"],
             "declare --assembly GRCh38",
@@ -323,10 +324,26 @@ fn reference_catalog_fetch_and_summary_are_deterministic_and_hash_bound() {
             vec!["--assembly", "GRCh38", "atlas-composition"],
             "reference lacks primary atlas contig",
         ),
+        (
+            vec!["--assembly", "GRCh37", "atlas-adjacency"],
+            "atlas uses GRCh38 coordinates",
+        ),
+        (
+            vec!["--assembly", "GRCh38", "atlas-adjacency"],
+            "reference lacks primary atlas contig",
+        ),
     ] {
         let rejected = invoke(&[arguments.as_slice(), extra.as_slice()].concat());
         assert!(!rejected.status.success());
         assert!(rejected.stdout.is_empty());
         assert!(String::from_utf8_lossy(&rejected.stderr).contains(reason));
     }
+
+    // Give the seven-base contig a real primary name but an incompatible length.
+    bytes[17..21].copy_from_slice(b"chr1");
+    fs::write(&path, &bytes).unwrap();
+    let rejected = check(&["atlas-adjacency"]);
+    assert!(!rejected.status.success());
+    assert!(rejected.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("reference length 7 for chr1"));
 }

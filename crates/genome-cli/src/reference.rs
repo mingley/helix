@@ -1,6 +1,6 @@
 //! Inspect an explicitly selected reference with deterministic JSON output.
 use anyhow::{ensure, Result};
-use genome_atlas::{composition::AtlasComposition, Atlas};
+use genome_atlas::{adjacency::AtlasAdjacency, composition::AtlasComposition, Atlas};
 use genome_data::twobit::{
     BaseCounts, ByteOrder, Contig, MaskedBaseCounts, Strand, TwoBitReference,
 };
@@ -91,6 +91,12 @@ enum ReferenceCommand {
         #[arg(long)]
         by_soft_mask: bool,
     },
+    /// Count ordered adjacent bases by annotation and soft-mask state on GRCh38 primaries.
+    AtlasAdjacency {
+        /// Directory containing the verified RefSeq atlas.
+        #[arg(long, default_value = "datasets/genome-atlas")]
+        atlas: PathBuf,
+    },
 }
 
 #[derive(Serialize)]
@@ -129,6 +135,7 @@ enum ReferenceResult<'a> {
     SummaryBySoftMask(ReferenceSummary<MaskedBaseCounts>),
     AtlasComposition(Box<AtlasComposition>),
     AtlasCompositionBySoftMask(Box<AtlasComposition<MaskedBaseCounts>>),
+    AtlasAdjacency(Box<AtlasAdjacency>),
 }
 
 #[derive(Serialize)]
@@ -179,7 +186,10 @@ fn parse_sha256(value: &str) -> Result<String, String> {
 
 pub fn run(args: &ReferenceArgs) -> Result<()> {
     let mut reference = TwoBitReference::open(&args.file)?;
-    let uses_atlas = matches!(&args.command, ReferenceCommand::AtlasComposition { .. });
+    let uses_atlas = matches!(
+        &args.command,
+        ReferenceCommand::AtlasComposition { .. } | ReferenceCommand::AtlasAdjacency { .. }
+    );
     if uses_atlas {
         ensure!(
             !matches!(args.assembly, Some(AssemblyLabel::Grch37)),
@@ -251,6 +261,10 @@ pub fn run(args: &ReferenceArgs) -> Result<()> {
                 let result = atlas.sequence_composition(&mut reference)?;
                 ReferenceResult::AtlasComposition(Box::new(result))
             }
+        }
+        ReferenceCommand::AtlasAdjacency { atlas } => {
+            let atlas = Atlas::open(atlas)?;
+            ReferenceResult::AtlasAdjacency(Box::new(atlas.sequence_adjacency(&mut reference)?))
         }
     };
     let report = Report {

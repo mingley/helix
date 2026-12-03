@@ -12,6 +12,7 @@ use std::{
     path::Path,
 };
 
+pub mod adjacency;
 pub mod composition;
 mod regions;
 pub use regions::AnnotationClass;

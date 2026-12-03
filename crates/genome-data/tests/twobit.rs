@@ -1,4 +1,7 @@
-use genome_data::twobit::{BaseCounts, ByteOrder, MaskedBaseCounts, Strand, TwoBitReference};
+use genome_data::twobit::{
+    BaseCounts, ByteOrder, MaskedBaseCounts, PairEndpoint, PartitionPairCounts, Strand,
+    TwoBitReference,
+};
 use std::{
     cell::Cell,
     io::{self, Cursor, Read, Seek, SeekFrom},
@@ -139,6 +142,65 @@ fn masked_counts_match_all_small_class_boundaries_in_both_byte_orders() {
     }
 }
 
+fn scalar_pair_counts(
+    sequence: &[u8],
+    runs: &[(u64, usize)],
+    classes: usize,
+) -> PartitionPairCounts {
+    let endpoints: Vec<_> = sequence
+        .iter()
+        .enumerate()
+        .map(|(pos, symbol)| {
+            let run = runs.partition_point(|&(end, _)| end <= pos as u64);
+            let state = 2 * runs[run].1 + usize::from(symbol.is_ascii_lowercase());
+            let base = b"ACGTN"
+                .iter()
+                .position(|&x| x == symbol.to_ascii_uppercase())
+                .unwrap();
+            PairEndpoint { state, base }
+        })
+        .collect();
+    let states = classes * 2;
+    let mut counts = vec![[0; 25]; states * states];
+    for neighbors in endpoints.windows(2) {
+        let (a, b) = (neighbors[0], neighbors[1]);
+        counts[a.state * states + b.state][a.base * 5 + b.base] += 1;
+    }
+    PartitionPairCounts {
+        counts,
+        first: endpoints.first().copied(),
+        last: endpoints.last().copied(),
+    }
+}
+
+#[test]
+fn pairs_cover_every_small_partition_and_both_endian_encodings() -> anyhow::Result<()> {
+    for order in [FixtureOrder::Big, FixtureOrder::Little] {
+        let mut reference = TwoBitReference::new(Cursor::new(fixture(order)))?;
+        for cuts in 0..256 {
+            let mut runs = Vec::new();
+            for end in 1..=9 {
+                if end == 9 || cuts & (1 << (end - 1)) != 0 {
+                    runs.push((end, runs.len() % 3));
+                }
+            }
+            let observed = reference.partition_pair_counts::<3>("a", &runs)?;
+            assert_eq!(observed, scalar_pair_counts(b"TcnnnCGtn", &runs, 3));
+        }
+        for length in 0..=5u32 {
+            let mut raw = fixture(order);
+            raw[B_OFFSET..B_OFFSET + 4].copy_from_slice(&order.word(length));
+            let mut reference = TwoBitReference::new(Cursor::new(raw))?;
+            let runs = [(u64::from(length), 0)];
+            let runs = &runs[..usize::from(length != 0)];
+            let observed = reference.partition_pair_counts::<1>("b", runs)?;
+            let expected = scalar_pair_counts(&b"AAAAA"[..length as usize], runs, 1);
+            assert_eq!(observed, expected);
+        }
+    }
+    Ok(())
+}
+
 #[test]
 fn counts_exclude_n_overlays_and_unused_packed_bits() {
     let raw = fixture(FixtureOrder::Little);
@@ -241,11 +303,11 @@ fn partitioned_counts_match_scalar_oracle_across_packed_chunks() -> anyhow::Resu
         .flat_map(u32::to_le_bytes)
         .collect::<Vec<_>>();
     raw.extend([1, b'x']);
-    let n_blocks = [edge - 5..edge + 9, 2 * edge - 2..2 * edge + 2];
+    let n_blocks = [edge / 2..edge + 9, 2 * edge - 2..2 * edge + 2];
     // Touching masks and N blocks cross class, byte, and chunk boundaries.
     let masks = [
         0..2,
-        edge - 4..edge + 12,
+        edge / 2 + 1..edge + 12,
         edge + 12..edge + 16,
         2 * edge - 2..length,
     ];
@@ -261,9 +323,10 @@ fn partitioned_counts_match_scalar_oracle_across_packed_chunks() -> anyhow::Resu
         }
     }
     raw.extend(0u32.to_le_bytes());
-    // Packed 0x1b spells TCAG and ends with three nonzero padding symbols.
+    // Cycle through every packed byte, including unused bits after the last base.
     let packed_bytes = length.div_ceil(4) as usize;
-    raw.resize(raw.len() + packed_bytes, 0x1b);
+    let byte_at = |index: usize| (index as u8).wrapping_add(0x1b);
+    raw.extend((0..packed_bytes).map(byte_at));
 
     let runs = [
         (3, 0),
@@ -283,7 +346,8 @@ fn partitioned_counts_match_scalar_oracle_across_packed_chunks() -> anyhow::Resu
             if n_blocks.iter().any(|block| block.contains(&position)) {
                 counts.n += 1;
             } else {
-                match position % 4 {
+                let byte = byte_at((position / 4) as usize);
+                match (byte >> (6 - 2 * (position % 4))) & 3 {
                     0 => counts.t += 1,
                     1 => counts.c += 1,
                     2 => counts.a += 1,
@@ -314,6 +378,14 @@ fn partitioned_counts_match_scalar_oracle_across_packed_chunks() -> anyhow::Resu
     seeks.set(0);
     let masked = reference.partition_base_counts_by_mask::<4>("x", &runs)?;
     assert_eq!(masked, expected_by_mask);
+    assert_eq!(bytes_read.get(), packed_bytes);
+    assert_eq!(seeks.get(), 1);
+
+    let expected_pairs = scalar_pair_counts(sequence.as_bytes(), &runs, 4);
+    bytes_read.set(0);
+    seeks.set(0);
+    let pairs = reference.partition_pair_counts::<4>("x", &runs)?;
+    assert_eq!(pairs, expected_pairs);
     assert_eq!(bytes_read.get(), packed_bytes);
     assert_eq!(seeks.get(), 1);
 
@@ -356,6 +428,7 @@ fn partition_validation_precedes_io_and_accepts_empty_contigs() {
         assert!(reference.partition_base_counts::<2>("a", runs).is_err());
         let masked = reference.partition_base_counts_by_mask::<2>("a", runs);
         assert!(masked.is_err());
+        assert!(reference.partition_pair_counts::<2>("a", runs).is_err());
     }
     let absent = reference.partition_base_counts::<2>("absent", &[]);
     assert!(absent.is_err());
@@ -369,6 +442,11 @@ fn partition_validation_precedes_io_and_accepts_empty_contigs() {
     assert_eq!(empty.unwrap(), [MaskedBaseCounts::default(); 2]);
     let no_classes = reference.partition_base_counts_by_mask::<0>("z", &[]);
     assert!(no_classes.is_ok());
+    let empty_pairs = reference.partition_pair_counts::<0>("z", &[]).unwrap();
+    assert_eq!(empty_pairs, scalar_pair_counts(b"", &[], 0));
+    let overflow = reference.partition_pair_counts::<{ usize::MAX }>("z", &[]);
+    assert!(overflow.is_err());
+    assert!(reference.partition_pair_counts::<2>("absent", &[]).is_err());
     let empty_contig = reference.base_counts_by_mask("z").unwrap();
     assert_eq!(empty_contig, MaskedBaseCounts::default());
     assert!(reference.base_counts_by_mask("absent").is_err());

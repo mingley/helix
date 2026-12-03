@@ -2,14 +2,14 @@
 use crate::{AnnotationClass, Atlas};
 use anyhow::{ensure, Context, Result};
 use genome_data::twobit::{BaseCounts, MaskedBaseCounts, TwoBitReference};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
     io::{Read, Seek},
     ops::AddAssign,
 };
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct AtlasIdentity {
     pub assembly: String,
     pub annotation: String,
@@ -85,19 +85,7 @@ impl Atlas {
         R: Read + Seek,
         C: Copy + Default + AddAssign,
     {
-        let sizes: BTreeMap<_, _> = reference.contigs().map(|c| (c.name, c.length)).collect();
-        for chromosome in self.chromosomes() {
-            let name = &chromosome.name;
-            let length = sizes
-                .get(name.as_str())
-                .with_context(|| format!("reference lacks primary atlas contig {name}"))?;
-            ensure!(
-                *length == chromosome.length,
-                "reference length {length} for {name} differs from atlas length {}",
-                chromosome.length
-            );
-        }
-
+        let atlas = self.checked_reference_identity(reference)?;
         let mut chromosomes = Vec::with_capacity(self.chromosomes().len());
         let mut total = [C::default(); 4];
         for chromosome in self.chromosomes() {
@@ -112,21 +100,41 @@ impl Atlas {
                 classes: counts.into(),
             });
         }
+        Ok(AtlasComposition {
+            atlas,
+            chromosomes,
+            total: total.into(),
+        })
+    }
+
+    /// Verify the literal primary contig names and lengths before reading packed DNA.
+    pub(crate) fn checked_reference_identity<R: Read + Seek>(
+        &self,
+        reference: &TwoBitReference<R>,
+    ) -> Result<AtlasIdentity> {
+        let sizes: BTreeMap<_, _> = reference.contigs().map(|c| (c.name, c.length)).collect();
+        for chromosome in self.chromosomes() {
+            let name = &chromosome.name;
+            let length = sizes
+                .get(name.as_str())
+                .with_context(|| format!("reference lacks primary atlas contig {name}"))?;
+            ensure!(
+                *length == chromosome.length,
+                "reference length {length} for {name} differs from atlas length {}",
+                chromosome.length
+            );
+        }
         let catalog_sha256 = self
             .manifest
             .files
             .get("genes.json")
             .context("atlas manifest lacks normalized gene catalog")?;
-        Ok(AtlasComposition {
-            atlas: AtlasIdentity {
-                assembly: self.manifest.assembly.clone(),
-                annotation: self.manifest.annotation.clone(),
-                coordinate_system: self.manifest.coordinate_system.clone(),
-                manifest_sha256: self.manifest_sha256().to_owned(),
-                catalog_sha256: catalog_sha256.clone(),
-            },
-            chromosomes,
-            total: total.into(),
+        Ok(AtlasIdentity {
+            assembly: self.manifest.assembly.clone(),
+            annotation: self.manifest.annotation.clone(),
+            coordinate_system: self.manifest.coordinate_system.clone(),
+            manifest_sha256: self.manifest_sha256().to_owned(),
+            catalog_sha256: catalog_sha256.clone(),
         })
     }
 }

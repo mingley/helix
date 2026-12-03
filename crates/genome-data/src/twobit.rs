@@ -14,6 +14,9 @@ use std::{
     path::Path,
 };
 
+mod adjacency;
+pub use adjacency::{PairEndpoint, PartitionPairCounts, PAIR_BASE_ORDER};
+
 const SIGNATURE: u32 = 0x1A412743;
 const BUFFER_BYTES: usize = 64 * 1024;
 const BASES: [u8; 4] = *b"TCAG";
@@ -340,6 +343,25 @@ impl<R: Read + Seek> TwoBitReference<R> {
         name: &str,
         runs: &[(u64, usize)],
     ) -> Result<[[PackedCounts; STRATA]; N]> {
+        let mut totals = [[PackedCounts::default(); STRATA]; N];
+        self.visit_partition::<N, STRATA>(name, runs, |chunk, span, class, masked, is_n| {
+            let counts = &mut totals[class][usize::from(masked)];
+            if is_n {
+                counts.n += span.len() as u64;
+            } else {
+                tally_span(chunk, span, &mut counts.tcag);
+            }
+        })?;
+        Ok(totals)
+    }
+
+    // A span lies in a single class, mask stratum and N/called block.
+    fn visit_partition<const N: usize, const STRATA: usize>(
+        &mut self,
+        name: &str,
+        runs: &[(u64, usize)],
+        mut visit: impl FnMut(&[u8], Range<usize>, usize, bool, bool),
+    ) -> Result<()> {
         let record = find_record(&self.records, name)?;
         let length = u64::from(record.length);
         let mut previous_end = 0;
@@ -356,7 +378,6 @@ impl<R: Read + Seek> TwoBitReference<R> {
             "partition must cover the whole contig"
         );
 
-        let mut totals = [[PackedCounts::default(); STRATA]; N];
         let mut run = 0;
         let mut ns = record.ns.as_slice();
         let mut masks = record.masks.as_slice();
@@ -377,21 +398,15 @@ impl<R: Read + Seek> TwoBitReference<R> {
                         (end, false)
                     };
                     let (stop, is_n) = block_span(&mut ns, position, end);
-                    let counts = &mut totals[class][usize::from(masked)];
-                    if is_n {
-                        counts.n += stop - position;
-                    } else {
-                        let local = (position - base) as usize..(stop - base) as usize;
-                        tally_span(chunk, local, &mut counts.tcag);
-                    }
+                    let span = (position - base) as usize..(stop - base) as usize;
+                    visit(chunk, span, class, masked, is_n);
                     if stop == run_end {
                         run += 1;
                     }
                     position = stop;
                 }
             },
-        )?;
-        Ok(totals)
+        )
     }
 }
 

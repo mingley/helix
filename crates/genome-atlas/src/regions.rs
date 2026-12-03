@@ -1,8 +1,10 @@
 use crate::{merge_owned_intervals, Atlas, Gene};
 use anyhow::{Context, Result};
+use serde::{Deserialize, Serialize};
 
 /// Exclusive classes in descending annotation priority across both strands.
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+#[serde(rename_all = "snake_case")]
 #[repr(usize)]
 pub enum AnnotationClass {
     Cds = 0,
@@ -12,6 +14,23 @@ pub enum AnnotationClass {
 }
 
 impl AnnotationClass {
+    /// Annotation classes ordered by their partition indices.
+    pub const ALL: [Self; 4] = [
+        Self::Cds,
+        Self::ExonOutsideCds,
+        Self::TranscriptSpanOutsideExon,
+        Self::OutsideTranscriptSpan,
+    ];
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Cds => "cds",
+            Self::ExonOutsideCds => "exon_outside_cds",
+            Self::TranscriptSpanOutsideExon => "transcript_span_outside_exon",
+            Self::OutsideTranscriptSpan => "outside_transcript_span",
+        }
+    }
+
     pub const fn index(self) -> usize {
         self as usize
     }

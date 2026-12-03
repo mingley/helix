@@ -14,6 +14,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
+mod adjacency_query;
 mod context_activity;
 mod context_study;
 mod reference;
@@ -41,6 +42,8 @@ enum Commands {
     Study(study::StudyArgs),
     /// Reconstruct HBB mechanisms, audit evidence, and map primary-genome context.
     Research(research::ResearchArgs),
+    /// Query retained forward base-pair counts and enrichment, offline.
+    AdjacencyQuery(adjacency_query::QueryArgs),
     /// Inspect a local UCSC twoBit reference.
     Reference(reference::ReferenceArgs),
     /// Validate the frozen public fixture and execute a bounded offline research loop.
@@ -76,6 +79,7 @@ fn main() -> Result<()> {
         Commands::ContextStudy(args) => context_study::run(&args),
         Commands::Study(args) => study::run(&args),
         Commands::Research(args) => research::run(&args),
+        Commands::AdjacencyQuery(args) => adjacency_query::run(&args),
         Commands::Reference(args) => reference::run(&args),
         Commands::Demo {
             dataset,
