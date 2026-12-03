@@ -1,7 +1,7 @@
 //! Forward dinucleotide associations and boundary counts in the primary reference atlas.
 //! Usage: adjacency_study COUNTS.json
 use anyhow::{ensure, Context, Result};
-use genome_atlas::adjacency::{AdjacencyState, AtlasAdjacency, CalledPairTable};
+use genome_atlas::adjacency::{AdjacencyState, AtlasAdjacency, CalledPairTable, STATE_COUNT};
 use num_rational::BigRational;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -155,7 +155,7 @@ impl EdgeCounts {
     }
 }
 
-fn primary_edges(matrix: &[[u64; 25]], expected: u64) -> Result<Value> {
+fn boundary_counts(matrix: &[[u64; 25]], expected: u64) -> Result<([EdgeCounts; 4], EdgeCounts)> {
     let mut groups = [EdgeCounts::default(); 4];
     let mut total = EdgeCounts::default();
     for (row, counts) in matrix.iter().enumerate() {
@@ -173,6 +173,11 @@ fn primary_edges(matrix: &[[u64; 25]], expected: u64) -> Result<Value> {
         total.add(all, called)?;
     }
     ensure!(total.all == expected, "edges differ from contig lengths");
+    Ok((groups, total))
+}
+
+fn primary_edges(matrix: &[[u64; 25]], expected: u64) -> Result<Value> {
+    let (groups, total) = boundary_counts(matrix, expected)?;
     Ok(json!({
         "all": total.all,
         "called_called": total.called_called,
@@ -183,6 +188,155 @@ fn primary_edges(matrix: &[[u64; 25]], expected: u64) -> Result<Value> {
             "annotation_only": groups[2],
             "both": groups[3],
         },
+    }))
+}
+
+// Every marked mask slot visits every physical edge slot once across all
+// rotations. Each marked annotation edge contributes M overlaps across E shifts.
+fn rotation_mean(edge_slots: u64, annotation_changes: u64, mask_changes: u64) -> BigRational {
+    if edge_slots == 0 {
+        return BigRational::from_integer(0.into());
+    }
+    let product = u128::from(annotation_changes) * u128::from(mask_changes);
+    BigRational::new(product.into(), edge_slots.into())
+}
+
+fn exact(value: &BigRational) -> Value {
+    json!({"numerator": value.numer().to_string(), "denominator": value.denom().to_string()})
+}
+
+fn boundary_rotation_control(atlas: &AtlasAdjacency) -> Result<Value> {
+    let zero = BigRational::from_integer(0.into());
+    let mut expected = zero.clone();
+    let mut edge_slots = 0u64;
+    let mut annotation_changes = 0;
+    let mut mask_changes = 0;
+    let mut observed_both = 0;
+    let mut chromosomes = Vec::with_capacity(atlas.chromosomes.len());
+    for chromosome in &atlas.chromosomes {
+        let slots = chromosome.length.saturating_sub(1);
+        let (groups, _) = boundary_counts(&chromosome.pairs.counts, slots)?;
+        let both = groups[3].all;
+        let a = groups[2].all + both;
+        let m = groups[1].all + both;
+        let mean = rotation_mean(slots, a, m);
+        let comparison = match BigRational::from_integer(both.into()).cmp(&mean) {
+            Ordering::Less => "below",
+            Ordering::Equal => "equal",
+            Ordering::Greater => "above",
+        };
+        chromosomes.push(json!({
+            "name": chromosome.name,
+            "edge_slots": slots,
+            "annotation_changes": a,
+            "mask_changes": m,
+            "observed_both": both,
+            "expected_both": exact(&mean),
+            "observed_vs_expected": comparison,
+        }));
+        edge_slots = edge_slots
+            .checked_add(slots)
+            .context("edge total exceeds u64")?;
+        // Each indicator total is bounded by the sum of edge slots.
+        annotation_changes += a;
+        mask_changes += m;
+        observed_both += both;
+        expected += mean;
+    }
+    let observed = BigRational::from_integer(observed_both.into());
+    let ratio = (expected != zero).then(|| exact(&(observed / &expected)));
+    Ok(json!({
+        "selection": "post_hoc",
+        "model": "within_chromosome_cyclic_rotation_of_mask_change_edge_indicators",
+        "edge_slots": edge_slots,
+        "annotation_changes": annotation_changes,
+        "mask_changes": mask_changes,
+        "observed_both": observed_both,
+        "expected_both": exact(&expected),
+        "observed_over_expected": ratio,
+        "chromosomes": chromosomes,
+    }))
+}
+
+// Each off-diagonal edge starts a new run in its right endpoint state.
+// The first base of a nonempty chromosome starts one additional run.
+fn chromosome_runs(counts: &[[u64; 25]], first: Option<usize>) -> Result<[u64; STATE_COUNT]> {
+    let mut runs = [0u64; STATE_COUNT];
+    if let Some(state) = first {
+        runs[state] = 1;
+    }
+    for (row, histogram) in counts.iter().enumerate() {
+        let to = row % STATE_COUNT;
+        if row / STATE_COUNT != to {
+            runs[to] = histogram
+                .iter()
+                .copied()
+                .try_fold(runs[to], u64::checked_add)
+                .context("state run count exceeds u64")?;
+        }
+    }
+    Ok(runs)
+}
+
+fn run_fragmentation(atlas: &AtlasAdjacency, physical_edges: u64) -> Result<Value> {
+    let mut totals = [0u64; STATE_COUNT];
+    let mut occupied = [0u64; STATE_COUNT];
+    let mut nonempty = 0u64;
+    for chromosome in &atlas.chromosomes {
+        let first = chromosome.pairs.first.as_ref().map(|end| end.state);
+        nonempty += u64::from(first.is_some());
+        let runs = chromosome_runs(&chromosome.pairs.counts, first)?;
+        for (s, count) in runs.into_iter().enumerate() {
+            totals[s] = totals[s]
+                .checked_add(count)
+                .context("run total exceeds u64")?;
+            occupied[s] += u64::from(count > 0);
+        }
+    }
+
+    let maximal_runs = totals
+        .iter()
+        .copied()
+        .try_fold(0u64, u64::checked_add)
+        .context("primary run total exceeds u64")?;
+    // The diagonal cells are physical edges whose endpoints share a state.
+    let within = atlas
+        .total
+        .iter()
+        .step_by(STATE_COUNT + 1)
+        .flatten()
+        .copied()
+        .try_fold(0u64, u64::checked_add)
+        .context("within-state edges exceed u64")?;
+    let changes = physical_edges
+        .checked_sub(within)
+        .context("invalid edge total")?;
+    ensure!(
+        maximal_runs.checked_sub(nonempty) == Some(changes),
+        "maximal runs disagree with state-boundary transitions"
+    );
+    let occupied_states: u64 = occupied.iter().sum();
+    let states: Vec<_> = atlas
+        .state_order
+        .iter()
+        .enumerate()
+        .map(|(s, state)| {
+            json!({
+                "class": state.class.name(),
+                "masked": state.masked,
+                "maximal_runs": totals[s],
+                "occupied_chromosomes": occupied[s],
+                "synthetic_joins": totals[s] - occupied[s],
+            })
+        })
+        .collect();
+    Ok(json!({
+        "maximal_runs": maximal_runs,
+        "occupied_chromosome_states": occupied_states,
+        "synthetic_joins": maximal_runs - occupied_states,
+        "nonempty_chromosomes": nonempty,
+        "true_boundary_changes": changes,
+        "states": states,
     }))
 }
 
@@ -207,6 +361,7 @@ fn analyze(report: &Report) -> Result<Value> {
         .try_fold(0u64, u64::checked_add)
         .context("primary edge total exceeds u64")?;
     let edges = primary_edges(&atlas.total, expected)?;
+    let runs = run_fragmentation(atlas, expected)?;
     let nuclear: Vec<_> = atlas
         .chromosomes
         .iter()
@@ -231,6 +386,8 @@ fn analyze(report: &Report) -> Result<Value> {
         "nuclear_chromosomes": names,
         "nuclear_word_comparisons": names.len() * states.len() * 16,
         "primary_edges": edges,
+        "run_fragmentation": runs,
+        "boundary_rotation_control": boundary_rotation_control(atlas)?,
         "states": states,
         "masked_vs_unmasked_cg": comparisons,
     }))
@@ -282,6 +439,47 @@ mod tests {
             summary.pooled_nuclear_cg["ratio"],
             json!({"numerator": "3", "denominator": "4"})
         );
+        Ok(())
+    }
+
+    #[test]
+    fn rotation_mean_matches_all_shifts_of_clustered_indicators() {
+        let annotation = [true, false, true, false, false];
+        let mask = [false, true, true, false, true];
+        let slots = annotation.len();
+        let overlaps: Vec<_> = (0..slots)
+            .map(|shift| {
+                (0..slots)
+                    .filter(|&i| annotation[i] && mask[(i + shift) % slots])
+                    .count()
+            })
+            .collect();
+        assert_eq!(overlaps, [1, 1, 2, 0, 2]);
+        let sum = overlaps.iter().sum::<usize>();
+        assert_eq!(
+            rotation_mean(5, 2, 3),
+            BigRational::new(sum.into(), slots.into())
+        );
+        let zero = BigRational::from_integer(0.into());
+        assert_eq!(rotation_mean(0, 0, 0), zero);
+        assert_eq!(rotation_mean(5, 0, 3), zero);
+    }
+
+    #[test]
+    fn state_reentries_start_new_runs_and_contigs_start_separately() -> Result<()> {
+        // State path 0,0,1,0,2,1,0. N endpoints also mark genuine transitions.
+        let mut matrix = [[0; 25]; STATE_COUNT * STATE_COUNT];
+        matrix[0][6] = 1;
+        matrix[1][24] = 1;
+        matrix[STATE_COUNT][20] = 2;
+        matrix[2][0] = 1;
+        matrix[2 * STATE_COUNT + 1][4] = 1;
+        assert_eq!(chromosome_runs(&matrix, Some(0))?, [3, 2, 1, 0, 0, 0, 0, 0]);
+        // A singleton on a second chromosome occupies state 0 with one run.
+        // Joining its run to those of the first chromosome would overcount.
+        let empty = [[0; 25]; STATE_COUNT * STATE_COUNT];
+        assert_eq!(chromosome_runs(&empty, Some(0))?, [1, 0, 0, 0, 0, 0, 0, 0]);
+        assert_eq!(chromosome_runs(&empty, None)?, [0; STATE_COUNT]);
         Ok(())
     }
 

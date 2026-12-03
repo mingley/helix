@@ -45,7 +45,9 @@ impl<R: Read + Seek> TwoBitReference<R> {
         runs: &[(u64, usize)],
     ) -> Result<PartitionPairCounts> {
         let states = N.checked_mul(2).context("pair state count overflows")?;
-        let rows = states.checked_mul(states).context("pair matrix overflows")?;
+        let rows = states
+            .checked_mul(states)
+            .context("pair matrix overflows")?;
         let mut counts = Vec::new();
         counts.try_reserve_exact(rows)?;
         counts.resize(rows, [0; 25]);

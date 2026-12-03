@@ -46,6 +46,19 @@ fn state_order() -> [AdjacencyState; STATE_COUNT] {
     })
 }
 
+// Each bit identifies one of the 40 annotation, mask and base combinations.
+// Every observed endpoint must belong to the chromosome's single walk.
+fn connected_to_first(neighbors: &[u64], first: usize) -> bool {
+    let mut visited = 0u64;
+    let mut pending = 1u64 << first;
+    while pending != 0 {
+        let vertex = pending.trailing_zeros() as usize;
+        visited |= 1u64 << vertex;
+        pending = (pending | neighbors[vertex]) & !visited;
+    }
+    neighbors.iter().all(|&adjacent| adjacent & !visited == 0)
+}
+
 impl ChromosomeAdjacency {
     fn accumulate_checked(&self, total: &mut [[u64; 25]]) -> Result<()> {
         let name = &self.name;
@@ -56,14 +69,24 @@ impl ChromosomeAdjacency {
         let mut mass = 0u128;
         let mut outgoing = [0u128; STATE_COUNT * BASE_COUNT];
         let mut incoming = [0u128; STATE_COUNT * BASE_COUNT];
+        let mut neighbors = [0u64; STATE_COUNT * BASE_COUNT];
         for (row_index, (row, sum)) in self.pairs.counts.iter().zip(total).enumerate() {
             let left = row_index / STATE_COUNT * BASE_COUNT;
             let right = row_index % STATE_COUNT * BASE_COUNT;
             for (column, (&count, cell)) in row.iter().zip(sum).enumerate() {
-                *cell = cell.checked_add(count).context("adjacency total overflow")?;
+                if count == 0 {
+                    continue;
+                }
+                *cell = cell
+                    .checked_add(count)
+                    .context("adjacency total overflow")?;
+                let from = left + column / BASE_COUNT;
+                let to = right + column % BASE_COUNT;
                 let n = u128::from(count);
-                outgoing[left + column / BASE_COUNT] += n;
-                incoming[right + column % BASE_COUNT] += n;
+                outgoing[from] += n;
+                incoming[to] += n;
+                neighbors[from] |= 1u64 << to;
+                neighbors[to] |= 1u64 << from;
                 mass += n;
             }
         }
@@ -90,6 +113,10 @@ impl ChromosomeAdjacency {
                 incoming[start] += 1;
                 outgoing[end] += 1;
                 ensure!(incoming == outgoing, "{name}: endpoint marginals disagree");
+                ensure!(
+                    connected_to_first(&neighbors, start),
+                    "{name}: disconnected endpoint graph"
+                );
                 Ok(())
             }
             _ => anyhow::bail!("{name}: first and last endpoints disagree with chromosome length"),
@@ -99,7 +126,7 @@ impl ChromosomeAdjacency {
 
 impl AtlasAdjacency {
     /// Check decoding order, source metadata, chromosome dimensions, grand
-    /// totals and the exact left/right marginals corrected by each endpoint.
+    /// totals, endpoint marginals and connectivity of each chromosome's pairs.
     pub fn validate(&self) -> Result<()> {
         ensure!(
             self.base_order == PAIR_BASE_ORDER && self.state_order == state_order(),
@@ -200,5 +227,24 @@ mod tests {
         assert!(row.accumulate_checked(&mut total).is_err());
         row.length = 3;
         assert!(row.accumulate_checked(&mut total).is_err());
+    }
+
+    #[test]
+    fn balanced_disconnected_cycle_cannot_belong_to_a_linear_chromosome() {
+        let mut counts = vec![[0; 25]; STATE_COUNT * STATE_COUNT];
+        counts[0][1] = 1; // A to C
+        counts[0][12] = 1; // Separate G to G
+        let row = ChromosomeAdjacency {
+            name: "chr1".into(),
+            length: 3,
+            pairs: PartitionPairCounts {
+                counts,
+                first: Some(PairEndpoint { state: 0, base: 0 }),
+                last: Some(PairEndpoint { state: 0, base: 1 }),
+            },
+        };
+        let mut total = vec![[0; 25]; STATE_COUNT * STATE_COUNT];
+        let error = row.accumulate_checked(&mut total).unwrap_err();
+        assert!(error.to_string().contains("disconnected endpoint graph"));
     }
 }

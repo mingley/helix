@@ -117,7 +117,9 @@ fn selected_counts(input: &AtlasAdjacency, args: &QueryArgs) -> Result<[u64; 25]
             continue;
         }
         for (sum, &n) in pooled.iter_mut().zip(row) {
-            *sum = sum.checked_add(n).context("pooled pair count exceeds u64")?;
+            *sum = sum
+                .checked_add(n)
+                .context("pooled pair count exceeds u64")?;
         }
     }
     Ok(pooled)
