@@ -50,6 +50,15 @@ The ratios below pool raw counts across all 24 nuclear chromosomes before divisi
 | Transcript spans outside exons | 0.2241 | 0.2479 | Higher on 22 of 24 | chr21, chrY |
 | Outside all curated transcript spans | 0.2147 | 0.2338 | Higher on 23 of 24 | chrY |
 
+On chr19, fixing both endpoints to `exon_outside_cds/masked` gives **16,357 CpGs** among 885,460 called pairs. Its ratio is 0.3395. Change both endpoints to `exon_outside_cds/unmasked` and the ratio is 0.4318. The CLI returns the observed count, the two endpoint marginals and the exact fraction so the comparison can be checked directly.
+
+```bash
+target/release/helix adjacency-query --chromosome chr19 --pair CG \
+  --left exon_outside_cds/masked --right exon_outside_cds/masked
+```
+
+Bird documented CpG deficiency in animal DNA in 1980. The result here quantifies how consistently depletion appears in these specific hg38 groups and where the masking comparison changes direction. UCSC derives the soft mask in this reference from RepeatMasker and Tandem Repeats Finder. Measuring methylation or mutation rates would require additional data. [Bird, 1980](https://doi.org/10.1093/nar/8.7.1499) · [UCSC hg38 sequence file notes](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/README.txt)
+
 ### What happens at annotation and mask boundaries?
 
 Across 3,088,286,401 bases on the 25 primary chromosomes, the reference has **3,088,286,376 linear neighbor pairs**. “Called” means A, C, G or T. The scan counts all Ns and keeps both endpoints at every boundary.
@@ -78,7 +87,7 @@ For a particular word `ab`, let `O` be its count and `T` the number of called-to
 
 ## Run it again
 
-For these commands use a full checkout, or expand a sparse checkout with `git sparse-checkout disable`. The default check rebuilds the Rust analysis from the retained counts, compares its output byte for byte, independently calculates the statistics using the Python standard library and checks the two CLI examples.
+For these commands use a full checkout, or expand a sparse checkout with `git sparse-checkout disable`. The default check rebuilds the Rust analysis from the retained counts, compares its output byte for byte, independently calculates the statistics using the Python standard library and checks the worked mitochondrial and chr19 queries.
 
 ```bash
 bash scripts/check_adjacency.sh
